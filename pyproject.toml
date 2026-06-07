@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-arm"
+version = "1.0.0"
+description = "Real-time cybernetic robot-hand overlay for your webcam, built on OpenCV and MediaPipe."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Harsh Patil" }]
+keywords = ["computer-vision", "hand-tracking", "mediapipe", "opencv", "augmented-reality"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Video :: Capture",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+    "opencv-python>=4.8,<5",
+    "mediapipe>=0.10.14,<0.11",
+    "numpy>=1.24,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+robot-arm = "robot_arm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["robot_arm*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,6 @@
+"""Allow ``python -m robot_arm``."""
+
+from .cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
